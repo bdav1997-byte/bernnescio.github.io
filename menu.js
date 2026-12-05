@@ -250,7 +250,7 @@ function setupTheme() {
   const currentFile = window.location.pathname.split("/").pop() || "";
   const themeToggle = document.getElementById("themeToggle");
 
-  if (currentFile === "almeida-edicoes-teste.html") {
+  if (currentFile === "almeida-edicoes-teste.html" || currentFile === "almeida.html") {
     if (themeToggle) themeToggle.remove();
     document.documentElement.classList.remove("dark-mode");
     document.body.classList.remove("dark-mode");

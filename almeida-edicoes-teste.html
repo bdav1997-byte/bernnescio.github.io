@@ -264,8 +264,8 @@
     }
     .almeida-preview-overlay.is-visible { opacity:1; visibility:visible; }
     .almeida-preview-card {
-      position:relative; width:min(440px,100%); max-height:calc(100vh - 44px); overflow:auto;
-      box-sizing:border-box; padding:34px 34px 28px; background:#F3EBDD; color:#272321;
+      position:relative; width:min(480px,100%); max-height:calc(100vh - 44px); overflow:auto;
+      box-sizing:border-box; padding:39px 42px 32px; background:#F3EBDD; color:#272321;
       border:1px solid rgba(125,99,75,.35); box-shadow:0 24px 90px rgba(0,0,0,.3);
       text-align:center; transform:translateY(16px); opacity:0;
       transition:transform .75s cubic-bezier(.2,.7,.2,1), opacity .75s ease;
@@ -275,29 +275,33 @@
       position:absolute; top:12px; right:15px; border:0; background:none; color:#756B61;
       font:300 25px/1 Arial,sans-serif; cursor:pointer; padding:5px 8px;
     }
-    .almeida-preview-eyebrow { margin:0 0 18px; color:#8A6248; font:700 9px/1.5 Arial,sans-serif; letter-spacing:.2em; }
-    .almeida-preview-cover { display:block; width:min(185px,54vw); max-height:235px; object-fit:contain; margin:0 auto 19px; filter:invert(0); transition:filter .45s ease; }
+    .almeida-preview-eyebrow { margin:0 0 23px; color:#8A6248; font:700 10px/1.5 Arial,sans-serif; letter-spacing:.24em; }
+    .almeida-preview-cover { display:block; width:min(185px,54vw); max-height:235px; object-fit:contain; margin:0 auto 22px; filter:invert(0); transition:filter .45s ease; }
     .almeida-preview-cover.is-negative { filter:invert(1); }
-    .almeida-preview-title { margin:0 0 7px; color:#272321; font:700 20px/1.2 Arial,sans-serif; letter-spacing:.16em; }
-    .almeida-preview-subtitle { margin:0 0 23px; color:#756B61; font:italic 16px/1.4 "Cormorant Garamond",Georgia,serif; }
-    .almeida-preview-choices { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 17px; }
+    .almeida-preview-title { margin:0 0 25px; color:#272321; font:700 20px/1.2 Arial,sans-serif; letter-spacing:.18em; }
+    .almeida-preview-choices { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin:0 0 20px; }
     .almeida-preview-choice {
-      min-height:66px; padding:12px 8px; border:1px solid #CDBFA9; background:transparent; color:#756B61;
+      display:flex; align-items:center; justify-content:center; min-height:76px; padding:16px 10px;
+      border:1px solid #CDBFA9; background:transparent; color:#756B61; box-sizing:border-box;
       cursor:pointer; transition:background .25s ease,color .25s ease,border-color .25s ease;
     }
-    .almeida-preview-choice strong { display:block; margin-bottom:5px; font:700 9px/1.4 Arial,sans-serif; letter-spacing:.12em; }
-    .almeida-preview-choice span { display:block; font:12px/1.4 "Cormorant Garamond",Georgia,serif; }
+    .almeida-preview-choice strong { display:block; font:700 12px/1.45 Arial,sans-serif; letter-spacing:.13em; }
     .almeida-preview-choice[aria-pressed="true"] { border-color:#272321; background:#272321; color:#F3EBDD; }
     .almeida-preview-enter {
-      width:100%; min-height:43px; border:1px solid #272321; background:#272321; color:#F3EBDD;
-      font:700 9px/1 Arial,sans-serif; letter-spacing:.17em; cursor:pointer; transition:background .25s ease,color .25s ease;
+      width:100%; min-height:46px; border:1px solid #272321; background:#272321; color:#F3EBDD;
+      font:700 10px/1 Arial,sans-serif; letter-spacing:.19em; cursor:pointer; transition:background .25s ease,color .25s ease;
     }
     .almeida-preview-enter:hover { background:transparent; color:#272321; }
     .almeida-preview-note { margin:14px 0 0; color:#8A8177; font:9px/1.5 Arial,sans-serif; letter-spacing:.13em; }
     body.almeida-preview-open { overflow:hidden; }
-    @media (max-width:480px) {
-      .almeida-preview-card { padding:30px 22px 23px; }
-      .almeida-preview-cover { width:min(160px,48vw); max-height:195px; }
+    @media (max-width:700px) {
+      .almeida-preview-card { padding:32px 24px 25px; }
+      .almeida-preview-eyebrow { margin-bottom:19px; font-size:9px; }
+      .almeida-preview-cover { width:min(160px,48vw); max-height:195px; margin-bottom:18px; }
+      .almeida-preview-title { margin-bottom:21px; font-size:18px; }
+      .almeida-preview-choices { gap:9px; margin-bottom:16px; }
+      .almeida-preview-choice { min-height:66px; padding:13px 7px; }
+      .almeida-preview-choice strong { font-size:10px; letter-spacing:.1em; }
     }
 
     @media (max-width:700px) {
@@ -324,6 +328,7 @@
   <div class="almeida-preview-overlay" id="almeida-preview" aria-hidden="true">
     <section class="almeida-preview-card" role="dialog" aria-modal="true" aria-labelledby="almeida-preview-title">
       <button class="almeida-preview-close" type="button" aria-label="Fechar">×</button>
+      <p class="almeida-preview-eyebrow">ALMEIDA · LIVRO</p>
       <img class="almeida-preview-cover" src="capaalmeidalivro.jpeg" alt="Capa do livro ALMEIDA">
       <h2 class="almeida-preview-title" id="almeida-preview-title">ALMEIDA</h2>
       <div class="almeida-preview-choices" role="group" aria-label="Escolher edição">

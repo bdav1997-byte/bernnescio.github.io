@@ -91,6 +91,11 @@
     .edition-switcher { display:flex; justify-content:center; align-items:center; gap:30px; margin:0 auto 34px; }
     .edition-option { position:relative; border:0; border-bottom:1px solid transparent; padding:8px 0 7px; background:transparent; color:#82776B; font:700 10px/1.4 Arial,Helvetica,sans-serif; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:color .25s ease,border-color .25s ease; }
     .edition-option[aria-pressed="true"] { color:#272321; border-bottom-color:#272321; }
+    /* Preserve selector contrast in the site's dark theme. */
+    html.dark-mode:not(.is-negative) .edition-option { color:#A99A89; }
+    html.dark-mode:not(.is-negative) .edition-option[aria-pressed="true"] { color:#E9DFD2; border-bottom-color:#E9DFD2; }
+    html.dark-mode.is-negative .edition-option { color:#82776B !important; }
+    html.dark-mode.is-negative .edition-option[aria-pressed="true"] { color:#272321 !important; border-bottom-color:#272321 !important; }
     .edition-option:focus-visible { outline:1px solid currentColor; outline-offset:5px; }
     .edition-caption { margin:0 0 18px; color:#756B61; font:10px/1.5 Arial,Helvetica,sans-serif; letter-spacing:.14em; text-align:center; text-transform:uppercase; }
     .book-cover-wrap { display:flex; justify-content:center; margin:0 auto 58px; }
@@ -132,6 +137,9 @@
 
     .book-preface-content p:last-child { margin-bottom: 0; }
     .book-preface-content p { margin:0 0 22px; color:#272321; font:500 19px/1.65 "Cormorant Garamond",Georgia,serif; }
+    .edition-description { margin:0 0 30px; color:#756B61; font:500 17px/1.6 "Cormorant Garamond",Georgia,serif; text-align:center; }
+    html.dark-mode:not(.is-negative) .edition-description { color:#A99A89; }
+    html.dark-mode.is-negative .edition-description { color:#272321 !important; }
     .book-details { display:grid; gap:18px; color:#272321; font:11px/1.6 Arial,Helvetica,sans-serif; letter-spacing:.06em; }
     .book-detail-label { display:block; margin-bottom:3px; color:#8A6248; font-weight:700; letter-spacing:.1em; }
     html.dark-mode,
@@ -262,6 +270,7 @@
       <details class="book-edition" id="ficha-tecnica">
         <summary>FICHA TÉCNICA</summary>
         <div class="book-edition-content">
+          <p class="edition-description" id="edition-description">Esta edição inclui uma nota de agradecimento e o prefácio original da obra.</p>
           <div class="book-details">
             <div><span class="book-detail-label">TÍTULO</span><button type="button" class="almeida-title-trigger" aria-label="Ativar efeito negativo temporário">ALMEIDA</button></div>
             <div><span class="book-detail-label">AUTOR</span>Bernardo de Almeida Valentim</div>
@@ -361,6 +370,12 @@
           var negative = option.dataset.edition === "negative";
           document.documentElement.classList.toggle("is-negative", negative);
           caption.textContent = negative ? "Edição Negativa" : "Edição Standard";
+          var description = document.getElementById("edition-description");
+          if (description) {
+            description.textContent = negative
+              ? "Esta edição apresenta uma capa, um prefácio e imagens alternativas. A narrativa permanece inalterada: a história é a mesma, independentemente da edição."
+              : "Esta edição inclui uma nota de agradecimento e o prefácio original da obra.";
+          }
           options.forEach(function (item) {
             item.setAttribute("aria-pressed", String(item === option));
           });

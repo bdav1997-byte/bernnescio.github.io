@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
+  <script>
+    // Always start this test page at the top instead of restoring the previous scroll position.
+    try { history.scrollRestoration = "manual"; } catch (error) {}
+    window.addEventListener("pageshow", function () {
+      requestAnimationFrame(function () { window.scrollTo(0, 0); });
+    });
+  </script>
   <title>ALMEIDA — Edições de teste</title>
   <script>
     (function () {
@@ -88,7 +95,30 @@
     }
     body { min-height:100vh; }
     .book-test-page { width:100%; max-width:760px; margin:0 auto; padding:76px 25px 100px; }
-    .edition-switcher { display:flex; justify-content:center; align-items:center; gap:30px; margin:0 auto 34px; }
+    .edition-switcher {
+      position:sticky;
+      top:0;
+      z-index:1000;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:30px;
+      width:100vw;
+      box-sizing:border-box;
+      margin:0 0 34px calc(50% - 50vw);
+      padding:13px 20px;
+      background:#F3EBDD;
+      border-bottom:1px solid #CDBFA9;
+      box-shadow:0 5px 16px rgba(39,35,33,.06);
+    }
+    html.dark-mode:not(.is-negative) .edition-switcher {
+      background:#171412;
+      border-color:#4A3D32;
+    }
+    html.dark-mode.is-negative .edition-switcher {
+      background:#F3EBDD;
+      border-color:#CDBFA9;
+    }
     .edition-option { position:relative; border:0; border-bottom:1px solid transparent; padding:8px 0 7px; background:transparent; color:#82776B; font:700 10px/1.4 Arial,Helvetica,sans-serif; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:color .25s ease,border-color .25s ease; }
     .edition-option[aria-pressed="true"] { color:#272321; border-bottom-color:#272321; }
     /* Preserve selector contrast in the site's dark theme. */
@@ -219,7 +249,7 @@
 
     @media (max-width:700px) {
       .book-test-page { padding:58px 20px 80px; }
-      .edition-switcher { gap:22px; margin-bottom:28px; }
+      .edition-switcher { gap:22px; margin-bottom:28px; padding:12px 14px; }
       .edition-option { font-size:9px; }
       .book-cover-wrap { margin-bottom:42px; }
       .book-cover { width:min(280px,72vw); }

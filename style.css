@@ -41,7 +41,8 @@ html.dark-mode .menu-coming-soon {
 }
 
 html.dark-mode .logo,
-html.dark-mode .landing-logo {
+html.dark-mode .landing-logo,
+html.dark-mode .landing-title {
     filter:invert(1);
 }
 

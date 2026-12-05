@@ -260,11 +260,10 @@
     }
   </style>
   <script>
-    (function () {
-      try {
-        document.documentElement.classList.toggle("dark-mode", localStorage.getItem("nescio-theme") === "dark");
-      } catch (error) {}
-    })();
+    // Esta página de teste utiliza sempre o tema claro; a Edição Negativa
+    // continua a ser controlada exclusivamente pelo selector de edições.
+    document.documentElement.classList.remove("dark-mode");
+    if (document.body) document.body.classList.remove("dark-mode");
   </script>
 </head>
 <body>

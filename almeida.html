@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // Always start this test page at the top instead of restoring the previous scroll position.
+    try { history.scrollRestoration = "manual"; } catch (error) {}
+    window.addEventListener("pageshow", function () {
+      requestAnimationFrame(function () { window.scrollTo(0, 0); });
+    });
+  </script>
   <title>ALMEIDA — NESCIO</title>
-  <link rel="stylesheet" href="style.css?v=20261101-1">
   <script>
     (function () {
       try {
@@ -15,14 +21,17 @@
       } catch (error) {}
     })();
   </script>
+  <link rel="stylesheet" href="style.css?v=20261205-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    html,
-    body {
-      background: #F3EBDD !important;
-      color: #272321 !important;
+    html, body { background:#F3EBDD !important; color:#272321 !important; }
+    /* A página de teste ALMEIDA não apresenta controlo de tema. */
+    #menu-container #themeToggle,
+    #menu-container .theme-toggle {
+      display: none !important;
+      visibility: hidden !important;
     }
 
     #menu-container,
@@ -41,78 +50,105 @@
       color: #272321 !important;
     }
 
-    article h1 { color: #272321 !important; }
-    .back-link { color: #8A6248 !important; }
-    .book-page article { max-width: 760px; }
 
-    .book-kicker {
-      margin: 0 0 18px;
-      color: #756B61;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+    html { transition:filter .45s ease; }
+    html.is-negative { filter:invert(1); }
+
+    /* Keep the negative edition readable even when the site's dark theme is active. */
+    html.dark-mode.is-negative,
+    html.dark-mode.is-negative body,
+    html.dark-mode.is-negative #menu-container,
+    html.dark-mode.is-negative #menu-container .site-header,
+    html.dark-mode.is-negative #menu-container .side-menu {
+      background:#F3EBDD !important;
+      color:#272321 !important;
     }
-
-    .book-section { margin-top: 42px; }
-
-    .book-section h2 {
-      margin: 0 0 24px;
-      color: #6F4935;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .14em;
+    html.dark-mode.is-negative #menu-container .menu-toggle,
+    html.dark-mode.is-negative #menu-container .menu-title,
+    html.dark-mode.is-negative #menu-container .menu-section a,
+    html.dark-mode.is-negative #menu-container .menu-section a:link,
+    html.dark-mode.is-negative #menu-container .menu-section a:visited,
+    html.dark-mode.is-negative #menu-container .menu-search-trigger,
+    html.dark-mode.is-negative #menu-container #menuSearchInput,
+    html.dark-mode.is-negative article h1,
+    html.dark-mode.is-negative .book-kicker,
+    html.dark-mode.is-negative .book-section h2,
+    html.dark-mode.is-negative .book-section p,
+    html.dark-mode.is-negative .book-preface-content p,
+    html.dark-mode.is-negative .book-details,
+    html.dark-mode.is-negative .book-detail-label,
+    html.dark-mode.is-negative .book-preface summary,
+    html.dark-mode.is-negative .book-edition summary,
+    html.dark-mode.is-negative .back-link {
+      color:#272321 !important;
     }
-
-    .book-section p {
-      margin-bottom: 22px;
-      color: #272321;
-      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-      font-size: 19px;
-      font-weight: 500;
-      line-height: 1.65;
+    html.dark-mode.is-negative .book-preface summary,
+    html.dark-mode.is-negative .book-edition summary {
+      border-color:#CDBFA9 !important;
     }
-
-    .book-preface,
-    .book-edition { margin-top: 42px; }
-
-    .book-preface summary,
-    .book-edition summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 16px 0;
-      border-top: 1px solid #CDBFA9;
-      border-bottom: 1px solid #CDBFA9;
-      color: #8A6248;
-      cursor: pointer;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .14em;
+    .almeida-title-trigger {
+      margin:0;
+      padding:0;
+      border:0;
+      background:transparent;
+      color:inherit;
+      font:inherit;
+      letter-spacing:inherit;
+      line-height:inherit;
+      text-transform:inherit;
+      vertical-align:baseline;
+      cursor:pointer;
     }
-
-    .book-preface summary::-webkit-details-marker,
-    .book-edition summary::-webkit-details-marker { display: none; }
-
-    .book-preface summary::after,
-    .book-edition summary::after {
-      content: "+";
-      color: #B58A52;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1;
-      transition: transform .25s ease;
+    body { min-height:100vh; }
+    .book-test-page { width:100%; max-width:760px; margin:0 auto; padding:76px 25px 100px; }
+    .edition-switcher {
+      position:-webkit-sticky;
+      position:sticky;
+      top:55px;
+      z-index:1000;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:30px;
+      width:100vw;
+      box-sizing:border-box;
+      margin:0 0 34px calc(50% - 50vw);
+      padding:13px 20px;
+      background:#F3EBDD;
+      border-bottom:1px solid #CDBFA9;
+      box-shadow:0 5px 16px rgba(39,35,33,.06);
     }
-
-    .book-preface[open] summary::after,
-    .book-edition[open] summary::after { transform: rotate(45deg); }
-
-    .book-preface-content,
+    html.dark-mode:not(.is-negative) .edition-switcher {
+      background:#171412;
+      border-color:#4A3D32;
+    }
+    html.dark-mode.is-negative .edition-switcher {
+      background:#F3EBDD;
+      border-color:#CDBFA9;
+    }
+    .edition-option { position:relative; border:0; border-bottom:1px solid transparent; padding:8px 0 7px; background:transparent; color:#82776B; font:700 10px/1.4 Arial,Helvetica,sans-serif; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:color .25s ease,border-color .25s ease; }
+    .edition-option[aria-pressed="true"] { color:#272321; border-bottom-color:#272321; }
+    /* Preserve selector contrast in the site's dark theme. */
+    html.dark-mode:not(.is-negative) .edition-option { color:#A99A89; }
+    html.dark-mode:not(.is-negative) .edition-option[aria-pressed="true"] { color:#E9DFD2; border-bottom-color:#E9DFD2; }
+    html.dark-mode.is-negative .edition-option { color:#82776B !important; }
+    html.dark-mode.is-negative .edition-option[aria-pressed="true"] { color:#272321 !important; border-bottom-color:#272321 !important; }
+    .edition-option:focus-visible { outline:1px solid currentColor; outline-offset:5px; }
+    .edition-caption { margin:0 0 18px; color:#756B61; font:10px/1.5 Arial,Helvetica,sans-serif; letter-spacing:.14em; text-align:center; text-transform:uppercase; }
+    .book-cover-wrap { display:flex; justify-content:center; margin:0 auto 58px; }
+    .book-cover { display:block; width:min(360px,68vw); max-width:100%; height:auto; transition:filter .45s ease; }
+    .book-test-page article { max-width:650px; margin:0 auto; }
+    .book-test-page h1 { margin:0 0 45px; color:#272321; font:700 22px/1.3 Arial,Helvetica,sans-serif; letter-spacing:.04em; text-align:center; }
+    .book-kicker { margin:0 0 18px; color:#756B61; font:700 10px/1.5 Arial,Helvetica,sans-serif; letter-spacing:.14em; text-align:center; }
+    .book-section { margin-top:42px; }
+    .book-section h2 { margin:0 0 24px; color:#6F4935; font:700 11px/1.4 Arial,Helvetica,sans-serif; letter-spacing:.14em; }
+    .book-section p { margin:0 0 22px; color:#272321; font:500 19px/1.65 "Cormorant Garamond",Georgia,serif; text-align:justify; }
+    .book-preface, .book-edition { margin-top:42px; }
+    .book-preface summary, .book-edition summary { list-style:none; display:flex; justify-content:space-between; gap:20px; padding:16px 0; border-top:1px solid #CDBFA9; border-bottom:1px solid #CDBFA9; color:#8A6248; cursor:pointer; font:700 11px/1.4 Arial,Helvetica,sans-serif; letter-spacing:.14em; }
+    .book-preface summary::-webkit-details-marker, .book-edition summary::-webkit-details-marker { display:none; }
+    .book-preface summary::after, .book-edition summary::after { content:"+"; color:#B58A52; font-size:16px; font-weight:400; }
+    .book-preface[open] summary::after, .book-edition[open] summary::after { content:"−"; }
+.book-preface-content,
     .book-edition-content {
       max-height: 0;
       overflow: hidden;
@@ -137,67 +173,12 @@
     }
 
     .book-preface-content p:last-child { margin-bottom: 0; }
-
-    .book-details {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      padding: 0;
-      background: transparent;
-      border: 0;
-      color: #272321;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 11px;
-      letter-spacing: .06em;
-      line-height: 1.6;
-    }
-
-    .book-detail-label {
-      display: block;
-      margin-bottom: 3px;
-      color: #8A6248;
-      font-weight: 700;
-      letter-spacing: .1em;
-    }
-
-    .book-detail-edition .book-detail-name {
-      display: block !important;
-      margin: 0;
-    }
-
-    .book-detail-edition .book-detail-name + .book-detail-name { margin-top: 4px; }
-
-    .almeida-title-trigger { margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 2147483646;
-      pointer-events: none;
-      opacity: 0;
-      -webkit-backdrop-filter: invert(1);
-      backdrop-filter: invert(1);
-      transition: opacity 1.2s ease;
-    }
-
-    body.almeida-negative::after {
-      opacity: 1;
-    }
-
-    .book-cover-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 0 auto 58px;
-    }
-
-    .book-cover {
-      display: block;
-      width: min(360px, 68vw);
-      max-width: 100%;
-      height: auto;
-    }
-
+    .book-preface-content p { margin:0 0 22px; color:#272321; font:500 19px/1.65 "Cormorant Garamond",Georgia,serif; }
+    .edition-description { margin:0 0 30px; color:#272321; font:500 19px/1.65 "Cormorant Garamond",Georgia,"Times New Roman",serif; text-align:justify; text-justify:inter-word; }
+    html.dark-mode:not(.is-negative) .edition-description { color:#E9DFD2; }
+    html.dark-mode.is-negative .edition-description { color:#272321 !important; }
+    .book-details { display:grid; gap:18px; color:#272321; font:11px/1.6 Arial,Helvetica,sans-serif; letter-spacing:.06em; }
+    .book-detail-label { display:block; margin-bottom:3px; color:#8A6248; font-weight:700; letter-spacing:.1em; }
     html.dark-mode,
     html.dark-mode body,
     body.dark-mode {
@@ -272,45 +253,62 @@
     html.dark-mode .book-detail-label,
     body.dark-mode .book-detail-label { color: #B17A56; }
 
-    @media (max-width: 700px) {
-      .book-cover-wrap { margin-bottom: 42px; }
-      .book-cover { width: min(280px, 72vw); }
-      .book-section { margin-top: 34px; }
-      .book-preface,
-      .book-edition { margin-top: 34px; }
-      .book-details { padding: 0; }
-      .book-section p,
-      .book-preface-content p { font-size: 18px; line-height: 1.6; }
+
+    @media (max-width:700px) {
+      .book-test-page { padding:58px 20px 80px; }
+      .edition-switcher { gap:22px; margin-bottom:28px; padding:12px 14px; }
+      .edition-option { font-size:9px; }
+      .book-cover-wrap { margin-bottom:42px; }
+      .book-cover { width:min(280px,72vw); }
+      .book-section, .book-preface, .book-edition { margin-top:34px; }
+      .book-section p, .book-preface-content p, .edition-description { font-size:18px; line-height:1.6; }
+      .book-test-page h1 { font-size:19px; margin-bottom:35px; }
     }
   </style>
   <script>
-    (function () {
-      try {
-        document.documentElement.classList.toggle("dark-mode", localStorage.getItem("nescio-theme") === "dark");
-      } catch (error) {}
-    })();
+    // Esta página de teste utiliza sempre o tema claro; a Edição Negativa
+    // continua a ser controlada exclusivamente pelo selector de edições.
+    document.documentElement.classList.remove("dark-mode");
+    if (document.body) document.body.classList.remove("dark-mode");
   </script>
 </head>
 <body>
   <div id="menu-container"></div>
   <style>.reading-progress { display: none !important; }</style>
-
-  <main class="book-page">
+  <main class="book-test-page">
     <a href="index.html" class="back-link">← VOLTAR</a>
+    <nav class="edition-switcher" aria-label="Selecionar edição">
+      <button class="edition-option" type="button" data-edition="standard" aria-pressed="true">Edição Standard</button>
+      <button class="edition-option" type="button" data-edition="negative" aria-pressed="false">Edição Negativa</button>
+    </nav>
+    <p class="edition-caption" id="edition-caption" aria-live="polite">Edição Standard</p>
+    <div class="book-cover-wrap">
+      <img src="capaalmeidalivro.jpeg" class="book-cover" id="book-cover" alt="Capa do livro ALMEIDA">
+    </div>
     <article>
-      <p class="book-kicker">LIVRO · BREVEMENTE</p>
-      <h1>ALMEIDA</h1>
-
-      <div class="book-cover-wrap"><img src="capaalmeidalivro.jpeg" class="book-cover" alt="Capa do livro ALMEIDA"></div>
-
+      <p class="book-kicker">LIVRO · ALMEIDA · BREVEMENTE</p>
       <section class="book-section" id="sobre">
-        <h2>SOBRE ALMEIDA</h2>
         <p>Quatro anos de luto marcados por uma depressão, uma viagem à Guarda desperta conversas sobre tudo o que deveria ter sido dito — até mesmo a quem já não está.</p>
       </section>
-
+      <details class="book-edition" id="ficha-tecnica">
+        <summary>SOBRE A EDIÇÃO</summary>
+        <div class="book-edition-content">
+          <p class="edition-description" id="edition-description">Esta edição inclui uma nota de agradecimento e o prefácio original da obra.</p>
+          <div class="book-details">
+            <div><span class="book-detail-label">TÍTULO</span><button type="button" class="almeida-title-trigger" aria-label="Ativar efeito negativo temporário">ALMEIDA</button></div>
+            <div><span class="book-detail-label">AUTOR</span>Bernardo de Almeida Valentim</div>
+            <div><span class="book-detail-label">PUBLICAÇÃO</span>Por anunciar</div>
+            <div><span class="book-detail-label">AUTORES</span>Lucas Castor da Silva<br>Bernardo de Almeida Valentim</div>
+            <div><span class="book-detail-label">FOTOGRAFIA</span>Bernardo de Almeida Valentim</div>
+            <div><span class="book-detail-label">REVISÃO</span>Bruno Miguel Cadinha Marques</div>
+            <div><span class="book-detail-label">FORMATO</span>A5</div>
+            <div><span class="book-detail-label">PÁGINAS</span>72</div>
+          </div>
+        </div>
+      </details>
       <details class="book-preface" id="prefacio">
         <summary>PREFÁCIO</summary>
-        <div class="book-preface-content">
+        <div class="book-preface-content" id="book-preface-content">
           <p>Será este o teu último sopro. Que seja esta a tua nota de libertação. A degradação que nunca nos habituámos a sentir é visível. Estás cada vez mais frio, as manchas cobrem a tua pele - marcas de uma dor inibida pela medicina moderna.</p>
           <p>É egoísmo, angústia, desespero ou física crua, que discutam os filósofos. Eu apenas quero-te bem, livre desta gélida doença.</p>
           <p>Olho para ti enquanto escrevo esta prosa, na esperança de repetir feitos que ocorreram outrora. A maldição que carrego será o teu descanso: pelo menos, assim espero.</p>
@@ -319,30 +317,8 @@
           <p>Se o tens, devolve-lhe aquilo que lhe pertence, e façamos uma troca justa: dá-me o que pretendo para sempre e eu prometo que ninguém te fará sofrer novamente, meu querido avô.</p>
         </div>
       </details>
-
-      <details class="book-edition" id="edicao">
-        <summary>FICHA TÉCNICA</summary>
-        <div class="book-edition-content">
-          <div class="book-details">
-            <div><span class="book-detail-label">TÍTULO</span><button type="button" class="almeida-title-trigger" aria-label="Ativar efeito negativo">ALMEIDA</button></div>
-            <div><span class="book-detail-label">AUTOR</span>Bernardo de Almeida Valentim</div>
-            <div><span class="book-detail-label">PUBLICAÇÃO</span>Por anunciar</div>
-            <div class="book-detail-edition">
-              <span class="book-detail-label">AUTORES</span>
-              <div class="book-detail-name">Lucas Castor da Silva</div>
-              <div class="book-detail-name">Bernardo de Almeida Valentim</div>
-            </div>
-            <div><span class="book-detail-label">FOTOGRAFIA</span>Bernardo de Almeida Valentim</div>
-            <div><span class="book-detail-label">REVISÃO</span>Bruno Miguel Cadinha Marques</div>
-            <div><span class="book-detail-label">FORMATO</span>A5</div>
-            <div><span class="book-detail-label">PÁGINAS</span>72</div>
-            <div><span class="book-detail-label">EDITORA</span>Lançamento independente</div>
-          </div>
-        </div>
-      </details>
     </article>
   </main>
-
   <script>
     (function () {
       var titleTrigger = document.querySelector(".almeida-title-trigger");
@@ -357,6 +333,7 @@
         });
       }
     })();
+
 
     (function () {
       var details = document.querySelectorAll(".book-preface, .book-edition");
@@ -412,6 +389,36 @@
               }, duration + 20);
             });
           }
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var cover = document.getElementById("book-cover");
+      var caption = document.getElementById("edition-caption");
+      var options = document.querySelectorAll(".edition-option");
+      var prefaceContent = document.getElementById("book-preface-content");
+      var standardPreface = prefaceContent ? prefaceContent.innerHTML : "";
+      options.forEach(function (option) {
+        option.addEventListener("click", function () {
+          var negative = option.dataset.edition === "negative";
+          document.documentElement.classList.toggle("is-negative", negative);
+          if (prefaceContent) {
+            prefaceContent.innerHTML = negative
+              ? '<p>Algumas páginas não foram feitas para serem vistas antes do tempo.</p><p>O prefácio é exclusivo da edição física.</p>'
+              : standardPreface;
+          }
+          caption.textContent = negative ? "Edição Negativa" : "Edição Standard";
+          var description = document.getElementById("edition-description");
+          if (description) {
+            description.textContent = negative
+              ? "Esta edição apresenta uma capa, um prefácio e imagens alternativas. A narrativa permanece inalterada: a história é a mesma, independentemente da edição."
+              : "Esta edição inclui uma nota de agradecimento e o prefácio original da obra.";
+          }
+          options.forEach(function (item) {
+            item.setAttribute("aria-pressed", String(item === option));
+          });
         });
       });
     })();

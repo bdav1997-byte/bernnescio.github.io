@@ -421,6 +421,14 @@
           });
         });
       });
+      try {
+        var requestedEdition = sessionStorage.getItem("nescio-almeida-selected-edition");
+        if (requestedEdition) {
+          sessionStorage.removeItem("nescio-almeida-selected-edition");
+          var requestedOption = document.querySelector('.edition-option[data-edition="' + requestedEdition + '"]');
+          if (requestedOption) requestedOption.click();
+        }
+      } catch (error) {}
     })();
   </script>
   <script src="menu.js"></script>

@@ -5,12 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>ALMEIDA — Edições de teste</title>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem("nescio-almeida-arrival") === "1") {
+          document.documentElement.classList.add("almeida-arrival");
+          sessionStorage.removeItem("nescio-almeida-arrival");
+        }
+      } catch (error) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css?v=20261205-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
   <style>
     html, body { background:#F3EBDD !important; color:#272321 !important; }
+    #menu-container,
+    #menu-container .site-header,
+    #menu-container .side-menu {
+      background: #F3EBDD !important;
+    }
+
+    #menu-container .menu-toggle,
+    #menu-container .menu-title,
+    #menu-container .menu-section a,
+    #menu-container .menu-section a:link,
+    #menu-container .menu-section a:visited,
+    #menu-container .menu-search-trigger,
+    #menu-container #menuSearchInput {
+      color: #272321 !important;
+    }
+
+
     html { transition:filter .45s ease; }
     html.is-negative { filter:invert(1); }
     body { min-height:100vh; }
@@ -33,10 +60,109 @@
     .book-preface summary::-webkit-details-marker, .book-edition summary::-webkit-details-marker { display:none; }
     .book-preface summary::after, .book-edition summary::after { content:"+"; color:#B58A52; font-size:16px; font-weight:400; }
     .book-preface[open] summary::after, .book-edition[open] summary::after { content:"−"; }
-    .book-preface-content, .book-edition-content { padding:24px 0 0; }
+.book-preface-content,
+    .book-edition-content {
+      max-height: 0;
+      overflow: hidden;
+      padding-top: 0;
+      opacity: 0;
+      transition: max-height .45s cubic-bezier(.4,0,.2,1), opacity .25s ease, padding-top .45s cubic-bezier(.4,0,.2,1);
+    }
+
+    .book-preface-content.is-open,
+    .book-edition-content.is-open {
+      opacity: 1;
+      padding-top: 28px;
+    }
+
+    .book-preface-content p {
+      color: #272321;
+      margin-bottom: 22px;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .book-preface-content p:last-child { margin-bottom: 0; }
     .book-preface-content p { margin:0 0 22px; color:#272321; font:500 19px/1.65 "Cormorant Garamond",Georgia,serif; }
     .book-details { display:grid; gap:18px; color:#272321; font:11px/1.6 Arial,Helvetica,sans-serif; letter-spacing:.06em; }
     .book-detail-label { display:block; margin-bottom:3px; color:#8A6248; font-weight:700; letter-spacing:.1em; }
+    html.dark-mode,
+    html.dark-mode body,
+    body.dark-mode {
+      background: #171412 !important;
+      color: #E9DFD2 !important;
+    }
+
+    html.dark-mode #menu-container,
+    html.dark-mode #menu-container .site-header,
+    html.dark-mode #menu-container .side-menu,
+    body.dark-mode #menu-container,
+    body.dark-mode #menu-container .site-header,
+    body.dark-mode #menu-container .side-menu {
+      background: #171412 !important;
+      color: #E9DFD2 !important;
+    }
+
+    html.dark-mode #menu-container .menu-toggle,
+    html.dark-mode #menu-container .menu-title,
+    html.dark-mode #menu-container .menu-section a,
+    html.dark-mode #menu-container .menu-section a:link,
+    html.dark-mode #menu-container .menu-section a:visited,
+    html.dark-mode #menu-container .menu-search-trigger,
+    html.dark-mode #menu-container #menuSearchInput,
+    body.dark-mode #menu-container .menu-toggle,
+    body.dark-mode #menu-container .menu-title,
+    body.dark-mode #menu-container .menu-section a,
+    body.dark-mode #menu-container .menu-section a:link,
+    body.dark-mode #menu-container .menu-section a:visited,
+    body.dark-mode #menu-container .menu-search-trigger,
+    body.dark-mode #menu-container #menuSearchInput {
+      color: #E9DFD2 !important;
+    }
+
+    html.dark-mode article h1,
+    body.dark-mode article h1 { color: #E9DFD2 !important; }
+
+    html.dark-mode .back-link,
+    body.dark-mode .back-link { color: #B17A56 !important; }
+
+    html.dark-mode .book-kicker,
+    body.dark-mode .book-kicker { color: #A99A89; }
+
+    html.dark-mode .book-section h2,
+    body.dark-mode .book-section h2 { color: #B17A56; }
+
+    html.dark-mode .book-section p,
+    body.dark-mode .book-section p,
+    html.dark-mode .book-preface-content p,
+    body.dark-mode .book-preface-content p { color: #E9DFD2; }
+
+    html.dark-mode .book-preface summary,
+    body.dark-mode .book-preface summary,
+    html.dark-mode .book-edition summary,
+    body.dark-mode .book-edition summary {
+      border-color: #4A3D32;
+      color: #B17A56;
+    }
+
+    html.dark-mode .book-preface summary::after,
+    body.dark-mode .book-preface summary::after,
+    html.dark-mode .book-edition summary::after,
+    body.dark-mode .book-edition summary::after { color: #9B7848; }
+
+    html.dark-mode .book-details,
+    body.dark-mode .book-details {
+      background: transparent;
+      border: 0;
+      color: #E9DFD2;
+    }
+
+    html.dark-mode .book-detail-label,
+    body.dark-mode .book-detail-label { color: #B17A56; }
+
+
     @media (max-width:700px) {
       .book-test-page { padding:58px 20px 80px; }
       .edition-switcher { gap:22px; margin-bottom:28px; }
@@ -48,9 +174,19 @@
       .book-test-page h1 { font-size:19px; margin-bottom:35px; }
     }
   </style>
+  <script>
+    (function () {
+      try {
+        document.documentElement.classList.toggle("dark-mode", localStorage.getItem("nescio-theme") === "dark");
+      } catch (error) {}
+    })();
+  </script>
 </head>
 <body>
+  <div id="menu-container"></div>
+  <style>.reading-progress { display: none !important; }</style>
   <main class="book-test-page">
+    <a href="index.html" class="back-link">← VOLTAR</a>
     <nav class="edition-switcher" aria-label="Selecionar edição">
       <button class="edition-option" type="button" data-edition="standard" aria-pressed="true">Edição Standard</button>
       <button class="edition-option" type="button" data-edition="negative" aria-pressed="false">Edição Negativa</button>
@@ -81,7 +217,7 @@
         <summary>FICHA TÉCNICA</summary>
         <div class="book-edition-content">
           <div class="book-details">
-            <div><span class="book-detail-label">TÍTULO</span>ALMEIDA</div>
+            <div><span class="book-detail-label">TÍTULO</span><button type="button" class="almeida-title-trigger" aria-label="Ativar efeito negativo temporário">ALMEIDA</button></div>
             <div><span class="book-detail-label">AUTOR</span>Bernardo de Almeida Valentim</div>
             <div><span class="book-detail-label">PUBLICAÇÃO</span>Por anunciar</div>
             <div><span class="book-detail-label">AUTORES</span>Lucas Castor da Silva<br>Bernardo de Almeida Valentim</div>
@@ -95,6 +231,80 @@
       </details>
     </article>
   </main>
+  <script>
+    (function () {
+      var titleTrigger = document.querySelector(".almeida-title-trigger");
+      var negativeTimer = null;
+      if (titleTrigger) {
+        titleTrigger.addEventListener("click", function () {
+          document.body.classList.add("almeida-negative");
+          window.clearTimeout(negativeTimer);
+          negativeTimer = window.setTimeout(function () {
+            document.body.classList.remove("almeida-negative");
+          }, 5000);
+        });
+      }
+    })();
+
+
+    (function () {
+      var details = document.querySelectorAll(".book-preface, .book-edition");
+
+      details.forEach(function (section) {
+        var summary = section.querySelector("summary");
+        var content = section.querySelector(".book-preface-content, .book-edition-content");
+        if (!summary || !content) return;
+
+        summary.addEventListener("click", function (event) {
+          event.preventDefault();
+
+          var isOpen = section.open;
+          var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var currentHeight = content.getBoundingClientRect().height;
+
+          if (!isOpen) {
+            section.open = true;
+            content.classList.add("is-open");
+            content.style.maxHeight = Math.max(0, currentHeight) + "px";
+
+            requestAnimationFrame(function () {
+              var targetHeight = content.scrollHeight;
+              var distance = Math.abs(targetHeight - currentHeight);
+              var duration = reduceMotion ? 0 : Math.min(520, Math.max(220, distance * 0.32));
+              content.style.transitionDuration = duration + "ms";
+              content.style.maxHeight = targetHeight + "px";
+
+              if (!reduceMotion && duration > 0) {
+                window.setTimeout(function () {
+                  content.style.maxHeight = "none";
+                }, duration + 20);
+              } else {
+                content.style.maxHeight = "none";
+              }
+            });
+          } else {
+            var targetHeight = 0;
+            var distance = Math.abs(currentHeight - targetHeight);
+            var duration = reduceMotion ? 0 : Math.min(520, Math.max(220, distance * 0.32));
+            content.style.transitionDuration = duration + "ms";
+            content.style.maxHeight = currentHeight + "px";
+
+            requestAnimationFrame(function () {
+              content.style.maxHeight = "0px";
+              content.style.opacity = "0";
+
+              window.setTimeout(function () {
+                section.open = false;
+                content.classList.remove("is-open");
+                content.style.maxHeight = "0px";
+                content.style.opacity = "";
+              }, duration + 20);
+            });
+          }
+        });
+      });
+    })();
+
   <script>
     (function () {
       var cover = document.getElementById("book-cover");
@@ -112,5 +322,6 @@
       });
     })();
   </script>
+  <script src="menu.js"></script>
 </body>
 </html>

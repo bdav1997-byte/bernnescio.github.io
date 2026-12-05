@@ -293,6 +293,45 @@
     }
     .almeida-preview-enter:hover { background:transparent; color:#272321; }
     .almeida-preview-note { margin:14px 0 0; color:#8A8177; font:9px/1.5 Arial,sans-serif; letter-spacing:.13em; }
+
+    /* A seleção Negativa transforma toda a linguagem visual do pop-up. */
+    .almeida-preview-card,
+    .almeida-preview-close,
+    .almeida-preview-eyebrow,
+    .almeida-preview-title,
+    .almeida-preview-choice,
+    .almeida-preview-enter,
+    .almeida-preview-note {
+      transition:background .4s ease,color .4s ease,border-color .4s ease,filter .45s ease;
+    }
+    .almeida-preview-card.is-negative {
+      background:#272321;
+      color:#F3EBDD;
+      border-color:#766452;
+    }
+    .almeida-preview-card.is-negative .almeida-preview-close { color:#CDBFA9; }
+    .almeida-preview-card.is-negative .almeida-preview-eyebrow { color:#C39A70; }
+    .almeida-preview-card.is-negative .almeida-preview-title { color:#F3EBDD; }
+    .almeida-preview-card.is-negative .almeida-preview-choice {
+      border-color:#766452;
+      background:transparent;
+      color:#CDBFA9;
+    }
+    .almeida-preview-card.is-negative .almeida-preview-choice[aria-pressed="true"] {
+      border-color:#F3EBDD;
+      background:#F3EBDD;
+      color:#272321;
+    }
+    .almeida-preview-card.is-negative .almeida-preview-enter {
+      border-color:#F3EBDD;
+      background:#F3EBDD;
+      color:#272321;
+    }
+    .almeida-preview-card.is-negative .almeida-preview-enter:hover {
+      background:transparent;
+      color:#F3EBDD;
+    }
+    .almeida-preview-card.is-negative .almeida-preview-note { color:#B8AA99; }
     body.almeida-preview-open { overflow:hidden; }
     @media (max-width:700px) {
       .almeida-preview-card { padding:32px 24px 25px; }
@@ -511,7 +550,9 @@
         choice.addEventListener("click", function () {
           selected = choice.getAttribute("data-preview-edition");
           var previewCover = overlay.querySelector(".almeida-preview-cover");
+          var previewCard = overlay.querySelector(".almeida-preview-card");
           if (previewCover) previewCover.classList.toggle("is-negative", selected === "negative");
+          if (previewCard) previewCard.classList.toggle("is-negative", selected === "negative");
           choices.forEach(function (item) {
             item.setAttribute("aria-pressed", String(item === choice));
           });

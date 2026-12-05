@@ -305,7 +305,7 @@
       </details>
       <details class="book-preface" id="prefacio">
         <summary>PREFÁCIO</summary>
-        <div class="book-preface-content">
+        <div class="book-preface-content" id="book-preface-content">
           <p>Será este o teu último sopro. Que seja esta a tua nota de libertação. A degradação que nunca nos habituámos a sentir é visível. Estás cada vez mais frio, as manchas cobrem a tua pele - marcas de uma dor inibida pela medicina moderna.</p>
           <p>É egoísmo, angústia, desespero ou física crua, que discutam os filósofos. Eu apenas quero-te bem, livre desta gélida doença.</p>
           <p>Olho para ti enquanto escrevo esta prosa, na esperança de repetir feitos que ocorreram outrora. A maldição que carrego será o teu descanso: pelo menos, assim espero.</p>
@@ -395,10 +395,17 @@
       var cover = document.getElementById("book-cover");
       var caption = document.getElementById("edition-caption");
       var options = document.querySelectorAll(".edition-option");
+      var prefaceContent = document.getElementById("book-preface-content");
+      var standardPreface = prefaceContent ? prefaceContent.innerHTML : "";
       options.forEach(function (option) {
         option.addEventListener("click", function () {
           var negative = option.dataset.edition === "negative";
           document.documentElement.classList.toggle("is-negative", negative);
+          if (prefaceContent) {
+            prefaceContent.innerHTML = negative
+              ? '<p>Algumas páginas não foram feitas para serem vistas antes do tempo.</p><p>O prefácio é exclusivo da edição física.</p>'
+              : standardPreface;
+          }
           caption.textContent = negative ? "Edição Negativa" : "Edição Standard";
           var description = document.getElementById("edition-description");
           if (description) {

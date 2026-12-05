@@ -1,7 +1,7 @@
 /* APLICA O TEMA GUARDADO IMEDIATAMENTE, ANTES DO MENU SER CARREGADO */
 (function applySavedThemeEarly() {
   const currentFile = window.location.pathname.split("/").pop() || "";
-  const isAlmeidaTestPage = currentFile === "almeida-edicoes-teste.html";
+  const isAlmeidaTestPage = currentFile === "almeida-edicoes-teste.html" || currentFile === "almeida.html";
   let savedTheme = "light";
   if (!isAlmeidaTestPage) {
     try {

@@ -55,10 +55,38 @@
       background: #000;
       opacity: 0;
     }
-    .landing-logo {
+    .landing-brand {
+      display: grid;
       width: min(460px, 82vw);
-      height: auto;
       margin: 0 0 64px;
+    }
+    .landing-brand img {
+      grid-area: 1 / 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      align-self: center;
+      justify-self: center;
+    }
+    .landing-title {
+      opacity: 1;
+    }
+    .landing-logo {
+      opacity: 0;
+    }
+    @keyframes landingBrandFadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    @keyframes landingBrandFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .landing-page.landing-animate .landing-title {
+      animation: landingBrandFadeOut 1.2s ease-in-out 3s forwards;
+    }
+    .landing-page.landing-animate .landing-logo {
+      animation: landingBrandFadeIn 1.2s ease-in-out 3s forwards;
     }
     .landing-motto {
       width: min(620px, calc(100vw - 50px));
@@ -202,6 +230,14 @@
       opacity: 1;
     }
     @media (prefers-reduced-motion: reduce) {
+      .landing-title {
+        opacity: 0 !important;
+        animation: none !important;
+      }
+      .landing-logo {
+        opacity: 1 !important;
+        animation: none !important;
+      }
       .landing-motto,
       .landing-rule,
       .landing-latest,
@@ -271,7 +307,7 @@
         padding: 20px 25px 45px;
       }
 
-      .landing-logo {
+      .landing-brand {
         width: min(330px, 82vw);
         margin-bottom: 48px;
       }
@@ -319,7 +355,10 @@
 
   <main class="landing-page">
     <div class="landing-main-content">
-      <img src="NESCIOnLOGO.png" class="landing-logo" alt="NESCIO">
+      <div class="landing-brand" aria-label="NESCIO">
+        <img src="Título.png" class="landing-title" alt="NESCIO — título">
+        <img src="NESCIOnLOGO.png" class="landing-logo" alt="NESCIO">
+      </div>
       <h1 class="landing-motto">O FIM É APENAS OUTRA FORMA DE PERMANECER</h1>
       <div class="landing-rule" aria-hidden="true"></div>
       <div class="landing-latest" aria-label="Em Destaque">

@@ -40,6 +40,52 @@
 
     html { transition:filter .45s ease; }
     html.is-negative { filter:invert(1); }
+
+    /* Keep the negative edition readable even when the site's dark theme is active. */
+    html.dark-mode.is-negative,
+    html.dark-mode.is-negative body,
+    html.dark-mode.is-negative #menu-container,
+    html.dark-mode.is-negative #menu-container .site-header,
+    html.dark-mode.is-negative #menu-container .side-menu {
+      background:#F3EBDD !important;
+      color:#272321 !important;
+    }
+    html.dark-mode.is-negative #menu-container .menu-toggle,
+    html.dark-mode.is-negative #menu-container .menu-title,
+    html.dark-mode.is-negative #menu-container .menu-section a,
+    html.dark-mode.is-negative #menu-container .menu-section a:link,
+    html.dark-mode.is-negative #menu-container .menu-section a:visited,
+    html.dark-mode.is-negative #menu-container .menu-search-trigger,
+    html.dark-mode.is-negative #menu-container #menuSearchInput,
+    html.dark-mode.is-negative article h1,
+    html.dark-mode.is-negative .book-kicker,
+    html.dark-mode.is-negative .book-section h2,
+    html.dark-mode.is-negative .book-section p,
+    html.dark-mode.is-negative .book-preface-content p,
+    html.dark-mode.is-negative .book-details,
+    html.dark-mode.is-negative .book-detail-label,
+    html.dark-mode.is-negative .book-preface summary,
+    html.dark-mode.is-negative .book-edition summary,
+    html.dark-mode.is-negative .back-link {
+      color:#272321 !important;
+    }
+    html.dark-mode.is-negative .book-preface summary,
+    html.dark-mode.is-negative .book-edition summary {
+      border-color:#CDBFA9 !important;
+    }
+    .almeida-title-trigger {
+      margin:0;
+      padding:0;
+      border:0;
+      background:transparent;
+      color:inherit;
+      font:inherit;
+      letter-spacing:inherit;
+      line-height:inherit;
+      text-transform:inherit;
+      vertical-align:baseline;
+      cursor:pointer;
+    }
     body { min-height:100vh; }
     .book-test-page { width:100%; max-width:760px; margin:0 auto; padding:76px 25px 100px; }
     .edition-switcher { display:flex; justify-content:center; align-items:center; gap:30px; margin:0 auto 34px; }

@@ -558,23 +558,13 @@
       var overlay = document.getElementById("almeida-preview");
       if (!overlay) return;
 
-      var storageKey = "nescio-almeida-popup-shown";
-      var alreadyShown = false;
-      try {
-        alreadyShown = sessionStorage.getItem(storageKey) === "1";
-      } catch (error) {}
-
-      if (alreadyShown) return;
-
       var selected = "standard";
       var choices = overlay.querySelectorAll(".almeida-preview-choice");
       var card = overlay.querySelector(".almeida-preview-card");
       var enter = overlay.querySelector(".almeida-preview-enter");
       var close = overlay.querySelector(".almeida-preview-close");
-      var dismissed = false;
 
       function dismiss() {
-        dismissed = true;
         overlay.classList.remove("is-visible");
         overlay.setAttribute("aria-hidden", "true");
         document.body.classList.remove("almeida-preview-open");
@@ -607,15 +597,14 @@
       });
 
       function showPopup() {
-        if (dismissed) return;
-        try { sessionStorage.setItem(storageKey, "1"); } catch (error) {}
         overlay.classList.add("is-visible");
         overlay.setAttribute("aria-hidden", "false");
         document.body.classList.add("almeida-preview-open");
       }
 
       var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.setTimeout(showPopup, reducedMotion ? 1500 : 9000);
+      // O título e o logótipo concluem a transição aos 5,4 s.
+      window.setTimeout(showPopup, reducedMotion ? 0 : 5400);
     })();
   </script>
 

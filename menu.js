@@ -1,11 +1,15 @@
 /* APLICA O TEMA GUARDADO IMEDIATAMENTE, ANTES DO MENU SER CARREGADO */
 (function applySavedThemeEarly() {
+  const currentFile = window.location.pathname.split("/").pop() || "";
+  const isAlmeidaTestPage = currentFile === "almeida-edicoes-teste.html";
   let savedTheme = "light";
-  try {
-    savedTheme = localStorage.getItem("nescio-theme") === "dark" ? "dark" : "light";
-  } catch (error) {}
+  if (!isAlmeidaTestPage) {
+    try {
+      savedTheme = localStorage.getItem("nescio-theme") === "dark" ? "dark" : "light";
+    } catch (error) {}
+  }
 
-  const isDark = savedTheme === "dark";
+  const isDark = !isAlmeidaTestPage && savedTheme === "dark";
   document.documentElement.classList.toggle("dark-mode", isDark);
   if (document.body) document.body.classList.toggle("dark-mode", isDark);
 })();
@@ -243,7 +247,16 @@ window.addEventListener("pageshow", () => {
 });
 
 function setupTheme() {
+  const currentFile = window.location.pathname.split("/").pop() || "";
   const themeToggle = document.getElementById("themeToggle");
+
+  if (currentFile === "almeida-edicoes-teste.html") {
+    if (themeToggle) themeToggle.remove();
+    document.documentElement.classList.remove("dark-mode");
+    document.body.classList.remove("dark-mode");
+    return;
+  }
+
   if (!themeToggle) return;
 
   const applyTheme = theme => {

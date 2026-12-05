@@ -255,6 +255,50 @@
     body.dark-mode .book-detail-label { color: #B17A56; }
 
 
+
+    /* Janela editorial de seleção da edição — pré-visualização */
+    .almeida-preview-overlay {
+      position:fixed; inset:0; z-index:20000; display:flex; align-items:center; justify-content:center;
+      padding:22px; background:rgba(18,16,14,.68); backdrop-filter:blur(7px);
+      opacity:0; visibility:hidden; transition:opacity .65s ease, visibility .65s ease;
+    }
+    .almeida-preview-overlay.is-visible { opacity:1; visibility:visible; }
+    .almeida-preview-card {
+      position:relative; width:min(440px,100%); max-height:calc(100vh - 44px); overflow:auto;
+      box-sizing:border-box; padding:34px 34px 28px; background:#F3EBDD; color:#272321;
+      border:1px solid rgba(125,99,75,.35); box-shadow:0 24px 90px rgba(0,0,0,.3);
+      text-align:center; transform:translateY(16px); opacity:0;
+      transition:transform .75s cubic-bezier(.2,.7,.2,1), opacity .75s ease;
+    }
+    .almeida-preview-overlay.is-visible .almeida-preview-card { transform:translateY(0); opacity:1; }
+    .almeida-preview-close {
+      position:absolute; top:12px; right:15px; border:0; background:none; color:#756B61;
+      font:300 25px/1 Arial,sans-serif; cursor:pointer; padding:5px 8px;
+    }
+    .almeida-preview-eyebrow { margin:0 0 18px; color:#8A6248; font:700 9px/1.5 Arial,sans-serif; letter-spacing:.2em; }
+    .almeida-preview-cover { display:block; width:min(185px,54vw); max-height:235px; object-fit:contain; margin:0 auto 19px; }
+    .almeida-preview-title { margin:0 0 7px; color:#272321; font:700 20px/1.2 Arial,sans-serif; letter-spacing:.16em; }
+    .almeida-preview-subtitle { margin:0 0 23px; color:#756B61; font:italic 16px/1.4 "Cormorant Garamond",Georgia,serif; }
+    .almeida-preview-choices { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 17px; }
+    .almeida-preview-choice {
+      min-height:66px; padding:12px 8px; border:1px solid #CDBFA9; background:transparent; color:#756B61;
+      cursor:pointer; transition:background .25s ease,color .25s ease,border-color .25s ease;
+    }
+    .almeida-preview-choice strong { display:block; margin-bottom:5px; font:700 9px/1.4 Arial,sans-serif; letter-spacing:.12em; }
+    .almeida-preview-choice span { display:block; font:12px/1.4 "Cormorant Garamond",Georgia,serif; }
+    .almeida-preview-choice[aria-pressed="true"] { border-color:#272321; background:#272321; color:#F3EBDD; }
+    .almeida-preview-enter {
+      width:100%; min-height:43px; border:1px solid #272321; background:#272321; color:#F3EBDD;
+      font:700 9px/1 Arial,sans-serif; letter-spacing:.17em; cursor:pointer; transition:background .25s ease,color .25s ease;
+    }
+    .almeida-preview-enter:hover { background:transparent; color:#272321; }
+    .almeida-preview-note { margin:14px 0 0; color:#8A8177; font:9px/1.5 Arial,sans-serif; letter-spacing:.13em; }
+    body.almeida-preview-open { overflow:hidden; }
+    @media (max-width:480px) {
+      .almeida-preview-card { padding:30px 22px 23px; }
+      .almeida-preview-cover { width:min(160px,48vw); max-height:195px; }
+    }
+
     @media (max-width:700px) {
       .book-test-page { padding:58px 20px 80px; }
       .edition-switcher { gap:22px; margin-bottom:28px; padding:12px 14px; }
@@ -275,6 +319,27 @@
 </head>
 <body>
   <div id="menu-container"></div>
+
+  <div class="almeida-preview-overlay" id="almeida-preview" aria-hidden="true">
+    <section class="almeida-preview-card" role="dialog" aria-modal="true" aria-labelledby="almeida-preview-title">
+      <button class="almeida-preview-close" type="button" aria-label="Fechar">×</button>
+      <p class="almeida-preview-eyebrow">UMA OBRA · DUAS EDIÇÕES</p>
+      <img class="almeida-preview-cover" src="capaalmeidalivro.jpeg" alt="Capa do livro ALMEIDA">
+      <h2 class="almeida-preview-title" id="almeida-preview-title">ALMEIDA</h2>
+      <p class="almeida-preview-subtitle">A mesma história. Duas formas de a apresentar.</p>
+      <div class="almeida-preview-choices" role="group" aria-label="Escolher edição">
+        <button class="almeida-preview-choice" type="button" data-preview-edition="standard" aria-pressed="true">
+          <strong>EDIÇÃO STANDARD</strong><span>Uma primeira leitura</span>
+        </button>
+        <button class="almeida-preview-choice" type="button" data-preview-edition="negative" aria-pressed="false">
+          <strong>EDIÇÃO NEGATIVA</strong><span>Uma outra perspetiva</span>
+        </button>
+      </div>
+      <button class="almeida-preview-enter" type="button">VER EDIÇÃO</button>
+      <p class="almeida-preview-note">LANÇAMENTO · BREVEMENTE</p>
+    </section>
+  </div>
+
   <style>.reading-progress { display: none !important; }</style>
   <main class="book-test-page">
     <a href="index.html" class="back-link">← VOLTAR</a>
@@ -424,6 +489,48 @@
       });
     })();
   </script>
+
+  <script>
+    (function () {
+      var overlay = document.getElementById("almeida-preview");
+      if (!overlay) return;
+      var selected = "standard";
+      var choices = overlay.querySelectorAll(".almeida-preview-choice");
+      var enter = overlay.querySelector(".almeida-preview-enter");
+      var close = overlay.querySelector(".almeida-preview-close");
+      function dismiss() {
+        overlay.classList.remove("is-visible");
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("almeida-preview-open");
+      }
+      choices.forEach(function (choice) {
+        choice.addEventListener("click", function () {
+          selected = choice.getAttribute("data-preview-edition");
+          choices.forEach(function (item) {
+            item.setAttribute("aria-pressed", String(item === choice));
+          });
+        });
+      });
+      enter.addEventListener("click", function () {
+        var target = document.querySelector('.edition-option[data-edition="' + selected + '"]');
+        if (target) target.click();
+        dismiss();
+      });
+      close.addEventListener("click", dismiss);
+      overlay.addEventListener("click", function (event) {
+        if (event.target === overlay) dismiss();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && overlay.classList.contains("is-visible")) dismiss();
+      });
+      window.setTimeout(function () {
+        overlay.classList.add("is-visible");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.classList.add("almeida-preview-open");
+      }, 1100);
+    })();
+  </script>
+
   <script src="menu.js"></script>
 </body>
 </html>

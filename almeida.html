@@ -135,8 +135,17 @@
     html.dark-mode.is-negative .edition-option[aria-pressed="true"] { color:#272321 !important; border-bottom-color:#272321 !important; }
     .edition-option:focus-visible { outline:1px solid currentColor; outline-offset:5px; }
     .edition-caption { margin:0 0 18px; color:#756B61; font:10px/1.5 Arial,Helvetica,sans-serif; letter-spacing:.14em; text-align:center; text-transform:uppercase; }
-    .book-cover-wrap { display:flex; justify-content:center; margin:0 auto 58px; }
+    .book-cover-wrap { display:flex; flex-direction:column; align-items:center; margin:0 auto 58px; }
     .book-cover { display:block; width:min(360px,68vw); max-width:100%; height:auto; transition:filter .45s ease; }
+    .book-buy-button {
+      display:flex; align-items:center; justify-content:center;
+      width:min(360px,68vw); min-height:46px; box-sizing:border-box;
+      margin:22px auto 0; border:1px solid #272321; background:#272321; color:#F3EBDD;
+      font:700 10px/1 Arial,sans-serif; letter-spacing:.19em; text-decoration:none;
+      transition:background .25s ease,color .25s ease;
+    }
+    .book-buy-button:hover { background:transparent; color:#272321; }
+    .book-buy-button:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
     .book-test-page article { max-width:650px; margin:0 auto; }
     .book-test-page h1 { margin:0 0 45px; color:#272321; font:700 22px/1.3 Arial,Helvetica,sans-serif; letter-spacing:.04em; text-align:center; }
     .book-kicker { margin:0 0 18px; color:#756B61; font:700 10px/1.5 Arial,Helvetica,sans-serif; letter-spacing:.14em; text-align:center; }
@@ -284,6 +293,7 @@
     <p class="edition-caption" id="edition-caption" aria-live="polite">Edição Standard</p>
     <div class="book-cover-wrap">
       <img src="capaalmeidalivro.jpeg" class="book-cover" id="book-cover" alt="Capa do livro ALMEIDA">
+      <a class="book-buy-button" id="book-buy-button" href="https://print.24bookprint.com/books/22065837" target="_blank" rel="noopener noreferrer">COMPRAR</a>
     </div>
     <article>
       <p class="book-kicker">LIVRO · ALMEIDA · 20/12</p>
@@ -397,6 +407,7 @@
     (function () {
       var cover = document.getElementById("book-cover");
       var caption = document.getElementById("edition-caption");
+      var buyButton = document.getElementById("book-buy-button");
       var options = document.querySelectorAll(".edition-option");
       var prefaceContent = document.getElementById("book-preface-content");
       var standardPreface = prefaceContent ? prefaceContent.innerHTML : "";
@@ -410,6 +421,11 @@
               : standardPreface;
           }
           caption.textContent = negative ? "Edição Negativa" : "Edição Standard";
+          if (buyButton) {
+            buyButton.href = negative
+              ? "https://printpt.24bookprint.com/site/?r=userwebsite/bookdetails&id=22125882"
+              : "https://print.24bookprint.com/books/22065837";
+          }
           var description = document.getElementById("edition-description");
           if (description) {
             description.textContent = negative

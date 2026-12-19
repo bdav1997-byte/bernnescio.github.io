@@ -418,7 +418,15 @@ function setupMenuOrganization(sideMenu) {
 
       const cicatrizesMeta = await getCicatrizesMeta(unique.length + 1000);
 
-      const items = [...pageMeta.filter(Boolean), ...cicatrizesMeta].sort((a, b) => {
+      const almeidaPublication = {
+        href: "almeida.html",
+        title: "ALMEIDA • LIVRO",
+        date: "20/12/2026",
+        dateISO: "2026-12-20",
+        order: -1000
+      };
+
+      const items = [...pageMeta.filter(Boolean), ...cicatrizesMeta, almeidaPublication].sort((a, b) => {
         const byDate = b.dateISO.localeCompare(a.dateISO);
         return byDate !== 0 ? byDate : a.order - b.order;
       });

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3EBDD">
+  <title>ALMEIDA PUB — NESCIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #F3EBDD;
+      --ink: #272321;
+      --muted: #82776B;
+      --line: #CDBFA9;
+      --accent: #8A6248;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .slides { width: 100%; }
+    .slide {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 100svh;
+      height: 100svh;
+      overflow: hidden;
+      padding: max(42px, env(safe-area-inset-top)) 30px max(42px, env(safe-area-inset-bottom));
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      isolation: isolate;
+    }
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(205,191,169,.62);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .eyebrow {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font: 700 9px/1.5 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .cover {
+      display: block;
+      width: min(74vw, 390px);
+      max-width: 100%;
+      max-height: 62svh;
+      object-fit: contain;
+      box-shadow: 0 18px 48px rgba(39,35,33,.12);
+      transition: filter .35s ease;
+    }
+    .cover.negative { filter: invert(1); }
+    .edition-switch {
+      display: flex;
+      gap: 24px;
+      margin-top: 30px;
+      align-items: center;
+      justify-content: center;
+    }
+    .edition-switch button {
+      appearance: none;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      padding: 8px 0 6px;
+      background: transparent;
+      color: var(--muted);
+      font: 700 9px/1.4 Arial, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .edition-switch button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+    .date {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font: 11px/1.5 "Courier New", monospace;
+      letter-spacing: .18em;
+      font-variant-numeric: tabular-nums;
+    }
+    .copy {
+      width: min(100%, 560px);
+      text-align: center;
+    }
+    .copy h1 {
+      margin: 0 0 34px;
+      color: var(--ink);
+      font: 600 clamp(28px, 8vw, 42px)/1.08 "Cormorant Garamond", Georgia, serif;
+      letter-spacing: .025em;
+    }
+    .copy h2 {
+      margin: 0 0 30px;
+      color: var(--accent);
+      font: 700 10px/1.5 Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .synopsis {
+      margin: 0;
+      color: var(--ink);
+      font: 500 clamp(23px, 6vw, 31px)/1.48 "Cormorant Garamond", Georgia, serif;
+      text-wrap: pretty;
+    }
+    .edition-copy {
+      margin: 0;
+      color: var(--ink);
+      font: 500 clamp(21px, 5.4vw, 27px)/1.55 "Cormorant Garamond", Georgia, serif;
+      text-wrap: pretty;
+    }
+    .preface {
+      width: min(100%, 560px);
+      text-align: left;
+    }
+    .preface h2 {
+      margin: 0 0 30px;
+      color: var(--accent);
+      font: 700 10px/1.5 Arial, sans-serif;
+      letter-spacing: .2em;
+      text-align: center;
+    }
+    .preface p {
+      margin: 0 0 19px;
+      color: var(--ink);
+      font: 500 clamp(18px, 4.7vw, 22px)/1.48 "Cormorant Garamond", Georgia, serif;
+    }
+    .preface p:last-child { margin-bottom: 0; }
+    .details {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 17px;
+      width: min(100%, 390px);
+    }
+    .detail {
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(205,191,169,.75);
+      color: var(--ink);
+      font: 500 12px/1.55 Arial, sans-serif;
+      letter-spacing: .035em;
+    }
+    .detail-label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font: 700 8px/1.4 Arial, sans-serif;
+      letter-spacing: .17em;
+    }
+    .detail:last-child { border-bottom: 0; }
+    .back {
+      position: absolute;
+      top: max(30px, env(safe-area-inset-top));
+      left: 34px;
+      color: var(--muted);
+      font: 700 8px/1.4 Arial, sans-serif;
+      letter-spacing: .16em;
+      text-decoration: none;
+    }
+    .slide-number {
+      position: absolute;
+      bottom: max(29px, env(safe-area-inset-bottom));
+      color: var(--muted);
+      font: 9px/1 "Courier New", monospace;
+      letter-spacing: .16em;
+    }
+    [hidden] { display: none !important; }
+    @media (min-width: 700px) {
+      body { background: #e6ddcf; }
+      .slide {
+        width: min(100%, 480px);
+        margin: 0 auto;
+        background: var(--paper);
+      }
+      .slide::before { inset: 22px; }
+    }
+    @media (max-height: 720px) {
+      .slide { padding-top: 36px; padding-bottom: 36px; }
+      .cover { max-height: 54svh; width: min(64vw, 320px); }
+      .preface p { font-size: clamp(16px, 4.1vw, 19px); line-height: 1.38; margin-bottom: 13px; }
+      .details { gap: 11px; }
+      .detail { padding-bottom: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="slides" id="slides">
+    <section class="slide" aria-label="Capa do livro">
+      <a class="back" href="almeida.html">← ALMEIDA</a>
+      <p class="eyebrow">ALMEIDA</p>
+      <img class="cover" id="cover" src="capaalmeidalivro.jpeg" alt="Capa do livro ALMEIDA">
+      <div class="edition-switch" aria-label="Selecionar edição">
+        <button type="button" data-edition="standard" aria-pressed="true">Edição Standard</button>
+        <button type="button" data-edition="negative" aria-pressed="false">Edição Negativa</button>
+      </div>
+      <time class="date" datetime="2026-12-20">20/12/2026</time>
+      <span class="slide-number">01</span>
+    </section>
+
+    <section class="slide" aria-label="Sobre o livro">
+      <div class="copy">
+        <p class="eyebrow">ALMEIDA</p>
+        <p class="synopsis">Quatro anos de luto marcados por uma depressão, uma viagem a Guarda desperta conversas sobre tudo o que deveria ter sido dito — até mesmo a quem já não está.</p>
+      </div>
+      <span class="slide-number">02</span>
+    </section>
+
+    <section class="slide" id="edition-slide" aria-label="Sobre a edição">
+      <div class="copy">
+        <p class="eyebrow">ALMEIDA</p>
+        <h2>SOBRE A EDIÇÃO</h2>
+        <p class="edition-copy" id="edition-description">Esta edição inclui uma nota de agradecimento e o prefácio original da obra.</p>
+      </div>
+      <span class="slide-number">03</span>
+    </section>
+
+    <section class="slide" id="preface-one" aria-label="Prefácio">
+      <div class="preface" id="standard-preface-one">
+        <h2>PREFÁCIO</h2>
+        <p>Será este o teu último sopro. Que seja esta a tua nota de libertação. A degradação que nunca nos habituámos a sentir é visível. Estás cada vez mais frio, as manchas cobrem a tua pele - marcas de uma dor inibida pela medicina moderna.</p>
+        <p>É egoísmo, angústia, desespero ou física crua, que discutam os filósofos. Eu apenas quero-te bem, livre desta gélida doença.</p>
+        <p>Olho para ti enquanto escrevo esta prosa, na esperança de repetir feitos que ocorreram outrora. A maldição que carrego será o teu descanso: pelo menos, assim espero.</p>
+      </div>
+      <div class="preface" id="negative-preface" hidden>
+        <h2>PREFÁCIO</h2>
+        <p>Algumas páginas não foram feitas para serem vistas antes do tempo.</p>
+        <p>O prefácio é exclusivo da edição física.</p>
+      </div>
+      <span class="slide-number">04</span>
+    </section>
+
+    <section class="slide" aria-label="Continuação do prefácio" id="preface-two">
+      <div class="preface" id="standard-preface-two">
+        <h2>PREFÁCIO</h2>
+        <p>Tenho pena que nunca leias o que para ti escrevo. Nesta nota, além dos mortais, deixo para ti o meu desabafo preferido, aquecido pela raiva de não te ver bem junto de nós:</p>
+        <p>Achas que tens aquilo que magoou o tempo?</p>
+        <p>Se o tens, devolve-lhe aquilo que lhe pertence, e façamos uma troca justa: dá-me o que pretendo para sempre e eu prometo que ninguém te fará sofrer novamente, meu querido avô.</p>
+      </div>
+      <div class="copy" id="negative-preface-blank" hidden>
+        <p class="eyebrow">ALMEIDA</p>
+        <h2>EDIÇÃO NEGATIVA</h2>
+      </div>
+      <span class="slide-number">05</span>
+    </section>
+
+    <section class="slide" aria-label="Ficha técnica">
+      <div class="copy">
+        <p class="eyebrow">ALMEIDA</p>
+        <h2>FICHA TÉCNICA</h2>
+      </div>
+      <div class="details">
+        <div class="detail"><span class="detail-label">TÍTULO</span>ALMEIDA</div>
+        <div class="detail"><span class="detail-label">AUTOR</span>Bernardo de Almeida Valentim</div>
+        <div class="detail"><span class="detail-label">PUBLICAÇÃO</span>20/12/2026</div>
+        <div class="detail"><span class="detail-label">DESIGN</span>Lucas Castor da Silva<br>Bernardo de Almeida Valentim</div>
+        <div class="detail"><span class="detail-label">FOTOGRAFIA</span>Bernardo de Almeida Valentim</div>
+        <div class="detail"><span class="detail-label">REVISÃO</span>Bruno Miguel Cadinha Marques<br>Francisco Lopes Graça</div>
+        <div class="detail"><span class="detail-label">FORMATO</span>A5</div>
+        <div class="detail"><span class="detail-label">PÁGINAS</span>72</div>
+      </div>
+      <span class="slide-number">06</span>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var cover = document.getElementById("cover");
+      var description = document.getElementById("edition-description");
+      var standardOne = document.getElementById("standard-preface-one");
+      var standardTwo = document.getElementById("standard-preface-two");
+      var negativePreface = document.getElementById("negative-preface");
+      var negativeBlank = document.getElementById("negative-preface-blank");
+      var buttons = document.querySelectorAll("[data-edition]");
+
+      function setEdition(edition) {
+        var negative = edition === "negative";
+        cover.classList.toggle("negative", negative);
+        description.textContent = negative
+          ? "Esta edição apresenta uma capa, um prefácio, uma nota de agradecimento e imagens alternativas. A narrativa permanece inalterada: a história é a mesma, independentemente da edição."
+          : "Esta edição inclui uma nota de agradecimento e o prefácio original da obra.";
+        standardOne.hidden = negative;
+        standardTwo.hidden = negative;
+        negativePreface.hidden = !negative;
+        negativeBlank.hidden = !negative;
+        buttons.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.dataset.edition === edition));
+        });
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          setEdition(button.dataset.edition);
+          document.getElementById("edition-slide").scrollIntoView({behavior:"smooth", block:"start"});
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

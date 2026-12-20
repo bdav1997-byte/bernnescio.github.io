@@ -287,6 +287,62 @@
           setEdition(button.dataset.edition);
         });
       });
+
+      // A apresentação só começa a avançar depois do primeiro gesto manual para baixo.
+      var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+      var autoAdvanceTimer = null;
+      var autoAdvanceStarted = false;
+      var touchStartY = null;
+      var autoAdvanceDelay = 8000;
+
+      function currentSlideIndex() {
+        var marker = window.scrollY + window.innerHeight * 0.5;
+        var index = 0;
+        slides.forEach(function (slide, i) {
+          if (slide.offsetTop <= marker) index = i;
+        });
+        return index;
+      }
+
+      function scheduleAutoAdvance() {
+        window.clearTimeout(autoAdvanceTimer);
+        if (!autoAdvanceStarted || currentSlideIndex() >= slides.length - 1) return;
+        autoAdvanceTimer = window.setTimeout(function () {
+          var nextIndex = currentSlideIndex() + 1;
+          if (nextIndex < slides.length) {
+            slides[nextIndex].scrollIntoView({ behavior: "smooth", block: "start" });
+            scheduleAutoAdvance();
+          }
+        }, autoAdvanceDelay);
+      }
+
+      function manualScrollDown() {
+        if (!autoAdvanceStarted) autoAdvanceStarted = true;
+        scheduleAutoAdvance();
+      }
+
+      window.addEventListener("wheel", function (event) {
+        if (event.deltaY > 0) manualScrollDown();
+        else if (autoAdvanceStarted) scheduleAutoAdvance();
+      }, { passive: true });
+
+      window.addEventListener("touchstart", function (event) {
+        if (event.touches.length) touchStartY = event.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener("touchend", function (event) {
+        if (touchStartY === null || !event.changedTouches.length) return;
+        var movement = touchStartY - event.changedTouches[0].clientY;
+        if (movement > 25) manualScrollDown();
+        else if (autoAdvanceStarted && movement < -25) scheduleAutoAdvance();
+        touchStartY = null;
+      }, { passive: true });
+
+      window.addEventListener("keydown", function (event) {
+        if (event.target && /^(BUTTON|A|INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+        if (["ArrowDown", "PageDown", " "].indexOf(event.key) !== -1) manualScrollDown();
+        else if (autoAdvanceStarted && ["ArrowUp", "PageUp"].indexOf(event.key) !== -1) scheduleAutoAdvance();
+      });
     })();
   </script>
 </body>

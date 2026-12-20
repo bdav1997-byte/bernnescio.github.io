@@ -142,10 +142,18 @@
     .edition-option:last-of-type {
       border-bottom: 1px solid var(--line);
     }
-    .edition-number {
-      padding-top: 2px;
+    .edition-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin-top: 7px;
+      border: 1px solid rgba(138,98,72,.48);
+      border-radius: 50%;
       color: var(--accent);
-      font: 500 17px/1 "Cormorant Garamond", Georgia, serif;
+      font: 600 13px/1 "Cormorant Garamond", Georgia, serif;
+      letter-spacing: -.06em;
     }
     .edition-name {
       margin: 0 0 9px;
@@ -258,16 +266,16 @@
     <section class="slide" aria-label="Escolher uma edição">
       <div class="edition-guide">
         <p class="eyebrow">DUAS EDIÇÕES · UMA HISTÓRIA</p>
-        <h2>COMO A QUERES SENTIR?</h2>
+        <h2>QUE EDIÇÃO ESCOLHER?</h2>
         <div class="edition-option">
-          <span class="edition-number">01</span>
+          <span class="edition-mark" aria-hidden="true">N</span>
           <div>
             <p class="edition-name">EDIÇÃO STANDARD</p>
             <p class="edition-description">Para quem prefere interpretar esta história a partir da profunda tristeza de perder alguém.</p>
           </div>
         </div>
         <div class="edition-option">
-          <span class="edition-number">02</span>
+          <span class="edition-mark" aria-hidden="true">N</span>
           <div>
             <p class="edition-name">EDIÇÃO NEGATIVA</p>
             <p class="edition-description">Para quem a interpreta através da raiva e da injustiça de ter de aceitar essa perda.</p>

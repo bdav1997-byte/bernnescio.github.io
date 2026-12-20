@@ -170,6 +170,19 @@
 
     .slide:last-of-type::before { display: none; }
 
+    .slide:last-of-type {
+      background: #171717 !important;
+      color: #F3EBDD;
+    }
+    .slide:last-of-type .eyebrow,
+    .slide:last-of-type h2,
+    .slide:last-of-type .cover-choice p {
+      color: #F3EBDD;
+    }
+    html.is-negative .slide:last-of-type {
+      filter: invert(1);
+    }
+
     .covers-showcase {
       display: flex; align-items: flex-end; justify-content: center;
       gap: clamp(18px, 6vw, 38px); width: min(100%, 520px);

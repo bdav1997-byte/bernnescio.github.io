@@ -167,6 +167,25 @@
       letter-spacing: .18em;
       text-align: center;
     }
+
+    .covers-showcase {
+      display: flex; align-items: flex-end; justify-content: center;
+      gap: clamp(18px, 6vw, 38px); width: min(100%, 520px);
+    }
+    .cover-choice {
+      display: flex; flex: 1; min-width: 0; flex-direction: column;
+      align-items: center; gap: 18px;
+    }
+    .cover-choice img {
+      display: block; width: 100%; max-width: 210px; max-height: 48svh;
+      object-fit: contain; box-shadow: 0 18px 42px rgba(39,35,33,.13);
+    }
+    .cover-choice p {
+      margin: 0; color: var(--accent); font: 700 9px/1.5 Arial, sans-serif;
+      letter-spacing: .16em; text-align: center;
+    }
+    html:not(.is-negative) .cover-negative img { filter: invert(1); }
+    html.is-negative .cover-standard img { filter: invert(1); }
     .preface {
       width: min(100%, 540px);
       text-align: left;
@@ -325,6 +344,24 @@
         <div class="detail"><span class="detail-label">PÁGINAS</span>72</div>
       </div>
     </section>
+
+    <section class="slide" aria-label="As duas capas">
+      <div class="copy">
+        <p class="eyebrow">ALMEIDA · DUAS EDIÇÕES</p>
+        <h2>DUAS PERSPETIVAS.<br>A MESMA HISTÓRIA.</h2>
+      </div>
+      <div class="covers-showcase">
+        <div class="cover-choice cover-standard">
+          <img src="capaalmeidalivro.jpeg" alt="Capa da edição Standard de ALMEIDA">
+          <p>EDIÇÃO STANDARD</p>
+        </div>
+        <div class="cover-choice cover-negative">
+          <img src="capaalmeidalivro.jpeg" alt="Capa da edição Negativa de ALMEIDA">
+          <p>EDIÇÃO NEGATIVA</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <script>

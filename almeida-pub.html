@@ -18,7 +18,8 @@
       --accent: #8A6248;
     }
     * { box-sizing: border-box; }
-    html { background: var(--paper); scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+    html { background: var(--paper); scroll-behavior: smooth; scroll-snap-type: y mandatory; transition: filter .45s ease; }
+    html.is-negative { filter: invert(1); }
     body {
       margin: 0;
       background: var(--paper);
@@ -37,7 +38,7 @@
       min-height: 100svh;
       height: 100svh;
       overflow: hidden;
-      padding: max(42px, env(safe-area-inset-top)) 30px max(42px, env(safe-area-inset-bottom));
+      padding: max(58px, env(safe-area-inset-top)) 34px max(58px, env(safe-area-inset-bottom));
       scroll-snap-align: start;
       scroll-snap-stop: always;
       isolation: isolate;
@@ -45,13 +46,13 @@
     .slide::before {
       content: "";
       position: absolute;
-      inset: 18px;
-      border: 1px solid rgba(205,191,169,.62);
+      inset: 24px;
+      border: 1px solid rgba(205,191,169,.52);
       pointer-events: none;
       z-index: -1;
     }
     .eyebrow {
-      margin: 0 0 28px;
+      margin: 0 0 34px;
       color: var(--muted);
       font: 700 9px/1.5 Arial, sans-serif;
       letter-spacing: .22em;
@@ -60,18 +61,17 @@
     }
     .cover {
       display: block;
-      width: min(74vw, 390px);
+      width: min(70vw, 360px);
       max-width: 100%;
       max-height: 62svh;
       object-fit: contain;
-      box-shadow: 0 18px 48px rgba(39,35,33,.12);
+      box-shadow: 0 22px 56px rgba(39,35,33,.10);
       transition: filter .35s ease;
     }
-    .cover.negative { filter: invert(1); }
     .edition-switch {
       display: flex;
-      gap: 24px;
-      margin-top: 30px;
+      gap: 30px;
+      margin-top: 36px;
       align-items: center;
       justify-content: center;
     }
@@ -88,13 +88,6 @@
       cursor: pointer;
     }
     .edition-switch button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
-    .date {
-      margin: 22px 0 0;
-      color: var(--muted);
-      font: 11px/1.5 "Courier New", monospace;
-      letter-spacing: .18em;
-      font-variant-numeric: tabular-nums;
-    }
     .copy {
       width: min(100%, 560px);
       text-align: center;
@@ -125,7 +118,7 @@
       text-wrap: pretty;
     }
     .preface {
-      width: min(100%, 560px);
+      width: min(100%, 540px);
       text-align: left;
     }
     .preface h2 {
@@ -144,12 +137,12 @@
     .details {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 17px;
+      gap: 20px;
       width: min(100%, 390px);
     }
     .detail {
       padding-bottom: 11px;
-      border-bottom: 1px solid rgba(205,191,169,.75);
+      border-bottom: 1px solid rgba(205,191,169,.62);
       color: var(--ink);
       font: 500 12px/1.55 Arial, sans-serif;
       letter-spacing: .035em;
@@ -170,13 +163,6 @@
       font: 700 8px/1.4 Arial, sans-serif;
       letter-spacing: .16em;
       text-decoration: none;
-    }
-    .slide-number {
-      position: absolute;
-      bottom: max(29px, env(safe-area-inset-bottom));
-      color: var(--muted);
-      font: 9px/1 "Courier New", monospace;
-      letter-spacing: .16em;
     }
     [hidden] { display: none !important; }
     @media (min-width: 700px) {
@@ -211,8 +197,6 @@
         <button type="button" data-edition="standard" aria-pressed="true">Edição Standard</button>
         <button type="button" data-edition="negative" aria-pressed="false">Edição Negativa</button>
       </div>
-      <time class="date" datetime="2026-12-20">20/12/2026</time>
-      <span class="slide-number">01</span>
     </section>
 
     <section class="slide" aria-label="Sobre o livro">
@@ -220,7 +204,6 @@
         <p class="eyebrow">ALMEIDA</p>
         <p class="synopsis">Quatro anos de luto marcados por uma depressão, uma viagem a Guarda desperta conversas sobre tudo o que deveria ter sido dito — até mesmo a quem já não está.</p>
       </div>
-      <span class="slide-number">02</span>
     </section>
 
     <section class="slide" id="edition-slide" aria-label="Sobre a edição">
@@ -229,7 +212,6 @@
         <h2>SOBRE A EDIÇÃO</h2>
         <p class="edition-copy" id="edition-description">Esta edição inclui uma nota de agradecimento e o prefácio original da obra.</p>
       </div>
-      <span class="slide-number">03</span>
     </section>
 
     <section class="slide" id="preface-one" aria-label="Prefácio">
@@ -244,7 +226,6 @@
         <p>Algumas páginas não foram feitas para serem vistas antes do tempo.</p>
         <p>O prefácio é exclusivo da edição física.</p>
       </div>
-      <span class="slide-number">04</span>
     </section>
 
     <section class="slide" aria-label="Continuação do prefácio" id="preface-two">
@@ -258,7 +239,6 @@
         <p class="eyebrow">ALMEIDA</p>
         <h2>EDIÇÃO NEGATIVA</h2>
       </div>
-      <span class="slide-number">05</span>
     </section>
 
     <section class="slide" aria-label="Ficha técnica">
@@ -276,7 +256,6 @@
         <div class="detail"><span class="detail-label">FORMATO</span>A5</div>
         <div class="detail"><span class="detail-label">PÁGINAS</span>72</div>
       </div>
-      <span class="slide-number">06</span>
     </section>
   </main>
 
@@ -292,7 +271,7 @@
 
       function setEdition(edition) {
         var negative = edition === "negative";
-        cover.classList.toggle("negative", negative);
+        document.documentElement.classList.toggle("is-negative", negative);
         description.textContent = negative
           ? "Esta edição apresenta uma capa, um prefácio, uma nota de agradecimento e imagens alternativas. A narrativa permanece inalterada: a história é a mesma, independentemente da edição."
           : "Esta edição inclui uma nota de agradecimento e o prefácio original da obra.";
